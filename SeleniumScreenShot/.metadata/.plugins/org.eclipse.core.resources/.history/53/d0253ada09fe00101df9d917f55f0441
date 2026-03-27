@@ -1,0 +1,51 @@
+package Pop_UP;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class Calander_softCoding {
+	 public static void main(String[] args) throws InterruptedException {
+
+	        LocalDate date = LocalDate.now();
+	        System.out.println(date);
+
+	        LocalDate plusDate = date.plusDays(120);
+	        System.out.println(plusDate);
+
+	        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+	        String today = formatter.format(date);
+	        String afterDate = formatter.format(plusDate);
+
+	        ChromeOptions options = new ChromeOptions();
+	        options.addArguments("--disable-notifications");
+
+	        ChromeDriver driver = new ChromeDriver(options);
+	        driver.manage().window().maximize();
+	        driver.get("https://www.easemytrip.com/");
+
+	        // calendar with textField
+	        Thread.sleep(2000);
+	        driver.findElement(By.id("ddate")).click();
+
+	        Thread.sleep(2000);
+	        driver.findElement(By.xpath("//li[contains(@id,'" + today + "')]")).click();
+
+	        Thread.sleep(2000);
+	        driver.findElement(By.id("divRtnCal")).click();
+
+	        for (;;) {
+	            try {
+	                driver.findElement(By.xpath("//li[contains(@id,'" + afterDate + "')]")).click();
+	                break;
+	            } catch (Exception e) {
+	                driver.findElement(By.id("img2Nex")).click();
+	                Thread.sleep(1500);
+	            }
+	        }
+	    }
+	}

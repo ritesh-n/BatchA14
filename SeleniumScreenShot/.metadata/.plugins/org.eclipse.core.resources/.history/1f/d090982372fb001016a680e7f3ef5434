@@ -1,0 +1,12 @@
+package Pop_UP;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ClassAssigmentNaukriDotCom {
+	public static void main(String[] args) {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.naukri.com/registration/createAccount?othersrcp=22636");
+	}
+
+}

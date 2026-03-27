@@ -1,0 +1,20 @@
+package Assigment5;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class BuildOwnChip {
+	static String email ="TomJerry1234@gmail.com";
+	static String pass ="TomJerry@1234";
+	public static void main(String[] args) throws InterruptedException {
+		CromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+		driver.findElement(By.xpath("//a[text()='Log in']")).click();
+		driver.findElement(By.xpath("//input[@class=\"email\"]")).sendKeys(email);
+		driver.findElement(By.xpath("//input[@class=\"password\"]")).sendKeys(pass);
+		driver.findElement(By.cssSelector("input[name=\"RememberMe\"]")).click();
+		driver.findElement(By.xpath("//input[@class=\"button-1 login-button\"]")).click();
+	
+
+}

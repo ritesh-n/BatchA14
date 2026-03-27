@@ -1,0 +1,65 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class Assigment9_Agoda {
+    public static void main(String[] args) throws InterruptedException {
+
+       
+        LocalDate date = LocalDate.now();
+        LocalDate plusDate = date.plusDays(150);
+
+        
+         ChromeOptions options = new ChromeOptions();
+        ChromeDriver driver = new ChromeDriver(options);
+
+        driver.manage().window().maximize();
+        driver.get("https://www.agoda.com");
+
+        Thread.sleep(3000);
+
+       
+        driver.findElement(By.className("SearchBoxTextDescription__title")).click();
+
+        Thread.sleep(2000);
+
+
+        while (true) {
+            try {
+                driver.findElement(
+                    By.xpath("//span[@data-selenium-date='" + date + "']")
+                ).click();
+                break;     // IMPORTANT
+            } 
+            catch (Exception e) {
+                driver.findElement(
+                    By.xpath("//button[contains(@aria-label,'Next Month')]")
+                ).click();
+
+                Thread.sleep(1000);
+            }
+        }
+
+    
+        while (true) {
+            try {
+                driver.findElement(
+                    By.xpath("//span[@data-selenium-date='" + plusDate + "']")
+                ).click();
+                break;     // IMPORTANT
+            } 
+            catch (Exception e) {
+                driver.findElement(
+                    By.xpath("//button[contains(@aria-label,'Next Month')]")
+                ).click();
+
+                Thread.sleep(1000);
+            }
+        }
+
+        System.out.println("Dates Selected Successfully");
+    }
+}

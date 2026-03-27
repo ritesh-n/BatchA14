@@ -1,0 +1,25 @@
+package WebDriverMethood;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class VerifySearchField {
+	public static void main(String[] args) throws Exception {
+		String excepted_Data = "Computer";
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+	WebElement SeachField = driver.findElement(By.id("small-searchterms"));
+	//SeachField.sendKeys(excepted_Data);
+	if (SeachField.getAttribute("value").equals(excepted_Data)) {
+		System.out.println("Data is Succesfull passed");
+		
+	} else {
+driver.close();
+throw new Exception("Data is  not Succesfull passed");
+	}
+	driver.close();
+	}
+
+}

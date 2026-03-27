@@ -1,0 +1,27 @@
+package WebDriverMethood;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class VerifyDispllayTheElement {
+	public static void main(String[] args) throws Exception {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://omayo.blogspot.com/");
+		WebElement facebook = driver.findElement(By.xpath("//a[text()='Facebook']"));
+		driver.findElement(By.className("[class=\'dropbtn\']")).click();
+		Thread.sleep(2000);
+		if (facebook.isDisplayed()) {
+			System.out.print("Facebook element is display");
+			
+		} else {
+			driver.close();
+			throw new Exception("Facebook element is not display & Test case failed");
+
+		}
+		Thread.sleep(2000);
+		driver.close();
+	}
+
+}

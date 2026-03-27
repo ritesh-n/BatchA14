@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="Test" parallel="classes">
+    <classes>
+      <class name="ClassAssigmnet.PerformMultipleTesting"/>
+      <class name="TestNgConfigurationAnnotation.ChromologicalOrderForConfigurationAnnotation"/>
+      <class name="Basic.TestNgMainMethod"/>
+      <class name="DataDrivenTesting.PackageConfigurationFile"/>
+      <class name="DataProviderAnnotation.DWSDataProvider"/>
+      <class name="Basic.HybridClass"/>
+      <class name="DataDrivenTesting.excellReading"/>
+      <class name="DataDrivenTesting.RealTimeProperties"/>
+      <class name="DataDrivenTesting.DyanmicDataDrivenTesting"/>
+      <class name="Basic.Priority"/>
+      <class name="Basic.EnableIgnoreTestScript"/>
+      <class name="Basic.CreatingDependency"/>
+      <class name="DataDrivenTesting.DataProviderDataDrivenTesting"/>
+      <class name="Basic.TestCase1"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

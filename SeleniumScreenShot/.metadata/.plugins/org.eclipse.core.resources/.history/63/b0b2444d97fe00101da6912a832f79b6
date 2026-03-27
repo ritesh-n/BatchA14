@@ -1,0 +1,73 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class Assigment9_Agoda {
+    public static void main(String[] args) throws InterruptedException {
+
+        // ===== Date Logic =====
+        LocalDate date = LocalDate.now();
+        LocalDate plusDate = date.plusDays(150);
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        String checkIn = date.format(formatter);
+        String checkOut = plusDate.format(formatter);
+
+        System.out.println("CheckIn : " + checkIn);
+        System.out.println("CheckOut : " + checkOut);
+
+        // ===== Browser Setup =====
+        ChromeOptions options = new ChromeOptions();
+        ChromeDriver driver = new ChromeDriver(options);
+
+        driver.manage().window().maximize();
+        driver.get("https://www.agoda.com");
+
+        Thread.sleep(3000);
+
+        // Open calendar
+        driver.findElement(By.className("SearchBoxTextDescription__title")).click();
+
+        Thread.sleep(2000);
+
+        // ===== Select Check-In Date =====
+        while (true) {
+            try {
+                driver.findElement(
+                    By.xpath("//span[@data-selenium-date='" + checkIn + "']")
+                ).click();
+                break;     // IMPORTANT
+            } 
+            catch (Exception e) {
+                driver.findElement(
+                    By.xpath("//button[contains(@aria-label,'Next Month')]")
+                ).click();
+
+                Thread.sleep(1000);
+            }
+        }
+
+    
+        while (true) {
+            try {
+                driver.findElement(
+                    By.xpath("//span[@data-selenium-date='" + checkOut + "']")
+                ).click();
+                break;     // IMPORTANT
+            } 
+            catch (Exception e) {
+                driver.findElement(
+                    By.xpath("//button[contains(@aria-label,'Next Month')]")
+                ).click();
+
+                Thread.sleep(1000);
+            }
+        }
+
+        System.out.println("Dates Selected Successfully");
+    }
+}

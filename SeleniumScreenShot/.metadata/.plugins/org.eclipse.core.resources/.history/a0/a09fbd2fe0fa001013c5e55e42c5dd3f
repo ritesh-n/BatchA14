@@ -1,0 +1,16 @@
+package Pop_UP;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AlertWithOkAndCancel {
+	public static void main(String[] args) throws InterruptedException {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demo.automationtesting.in/Alerts.html");
+		Thread.sleep(2000);
+		driver.findElement(By.)
+		
+		
+	}
+
+}

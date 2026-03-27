@@ -1,0 +1,27 @@
+package Pop_UP;
+
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.event.KeyEvent;
+
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Authentication_Pop_Up {
+	public static void main(String[] args) throws AWTException, InterruptedException {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://basic-auth-git-main-shashis-projects-4fa03ca5.vercel.app/");
+		Robot bot = new Robot();
+		Thread.sleep(2000);
+		bot.keyPress(KeyEvent.VK_A);
+		bot.keyPress(KeyEvent.VK_D);
+		bot.keyPress(KeyEvent.VK_M);
+		bot.keyPress(KeyEvent.VK_I);
+		bot.keyPress(KeyEvent.VK_N);
+		
+		
+		
+		
+	}
+
+}

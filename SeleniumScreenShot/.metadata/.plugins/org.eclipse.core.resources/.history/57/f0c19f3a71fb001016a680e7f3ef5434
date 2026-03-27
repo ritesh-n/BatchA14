@@ -1,0 +1,18 @@
+
+package Pop_UP;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FileUploadPop_Up {
+public static void main(String[] args) throws InterruptedException {
+	ChromeDriver driver = new ChromeDriver();
+	driver.manage().window().maximize();
+	driver.get("https://www.ilovepdf.com/pdf_to_word");
+	Thread.sleep(2000);
+	WebElement addFile = driver.findElement(By.xpath("//input[@type='file']"));
+	Thread.sleep(1000);
+	addFile.sendKeys("C:\\Automation\\FileUpload.docx");
+}
+}

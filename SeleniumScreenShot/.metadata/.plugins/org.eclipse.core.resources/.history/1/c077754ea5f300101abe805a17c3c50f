@@ -1,0 +1,23 @@
+package Assigment4;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class QspiderDemo {
+	public static void main(String[] args) throws InterruptedException {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demoapps.qspiders.com");
+		Actions act = new Actions(driver);
+		Thread.sleep(2000);
+		WebElement choose = driver.findElement(By.xpath("//p[text()='UI Testing Concepts']"));
+		Thread.sleep(2000);
+		act.moveToElement(choose).click().perform();
+		WebElement mouseAction = driver.findElement(By.xpath("//section[text()='Mouse Actions']"));
+		Thread.sleep(2000);
+		act.scrollToElement(mouseAction).moveToElement(mouseAction).contextClick().click(mouseAction).perform();
+		}
+
+}

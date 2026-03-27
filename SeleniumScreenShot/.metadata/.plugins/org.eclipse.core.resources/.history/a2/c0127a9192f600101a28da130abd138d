@@ -1,0 +1,77 @@
+package Assigment7;
+
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class WithoutUseWebelement {
+	public static void main(String[] args) throws InterruptedException {
+		ChromeDriver  driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+		Actions act = new Actions(driver);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).keyDown(Keys.ENTER).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.sendKeys(Keys.SPACE).perform();
+		Thread.sleep(800);
+		
+		act.sendKeys(Keys.TAB).perform();
+		Thread.sleep(800);
+		act.keyDown(Keys.ENTER).sendKeys("Majnu").perform();
+		
+		
+		}
+
+}

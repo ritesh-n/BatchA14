@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="Test">
+  <groups>
+  <run>
+  <exclude name="A"></exclude>
+  </run>
+  </groups>
+    <classes>
+      <class name="groupOfExecution.Class3"/>
+      <class name="groupOfExecution.Class2"/>
+      <class name="groupOfExecution.Calss1"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

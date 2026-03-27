@@ -1,0 +1,18 @@
+package MouseAndKeyboard;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class DatePicker {
+	public static void main(String[] args) throws InterruptedException {
+		ChromeOptions option = new ChromeOptions();
+		option.addArguments("--disable-notification");
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.easemytrip.com");
+		Thread.sleep(2000);
+		driver.findElement(By.id(""));
+	}
+
+}

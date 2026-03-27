@@ -1,0 +1,20 @@
+package Assigment3;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FooterE_commerseLink {
+	public static void main(String[] args) throws InterruptedException {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+		driver.findElement(By.className("facebook")).click();
+		driver.findElement(By.className("twitter")).click();
+		driver.findElement(By.className("rss")).click();
+		driver.findElement(By.className("youtube")).click();
+		driver.findElement(By.className("google-plus")).click();
+		Thread.sleep(2000);
+		driver.close();
+	}
+
+}

@@ -1,0 +1,35 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class Assigment9_Agoda {
+	public static void main(String[] args) throws InterruptedException {
+		  LocalDate date = LocalDate.now();
+	        System.out.println(date);
+	        LocalDate plusDate = date.plusDays(150);
+	        System.out.println(plusDate);
+	        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	        String today = formatter.format(date);
+	        String afterDate = formatter.format(plusDate);
+	        ChromeOptions options = new ChromeOptions();
+	        ChromeDriver driver = new ChromeDriver(options);
+	        driver.manage().window().maximize();
+	        driver.get("https://www.agoda.com");
+	        Thread.sleep(2000);
+	        driver.findElement(By.className("SearchBoxTextDescription__title")).click();
+	        Thread.sleep(2000);
+	        for (;;) {
+	        	try {
+	        		 driver.findElement(By.xpath("(//div[contains(@class,'DayPicker-NavBar')])//div[1]")).click();
+	     	        Thread.sleep(2000);
+				} catch (Exception e) {
+					driver.findElement(By.xpath("//span[contains(@data-selenium-date,'2026-01-31''"+today+"')]")).click();
+				}
+				
+			}
+	        
+	}
+}

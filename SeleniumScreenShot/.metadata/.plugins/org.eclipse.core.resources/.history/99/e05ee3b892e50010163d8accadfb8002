@@ -1,0 +1,15 @@
+package Assigment3;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FooterE_commOpenFacebook {
+	public static void main(String[] args) {
+		ChromeDriver  driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+		driver.findElement(By.linkText("Facebook")).click();
+		driver.findElement(By.className("x1lliihq x6ikm8r x10wlt62 x1n2onr6 xlyipyv xuxw1ft x1j85h84")).click();
+	}
+
+}

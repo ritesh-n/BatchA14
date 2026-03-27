@@ -1,0 +1,24 @@
+import java.io.File;
+import java.time.LocalDateTime;
+import java.util.logging.FileHandler;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class DWS_Screenshot {
+public static void main(String[] args) throws InterruptedException {
+	String dateTime= LocalDateTime.now().toString().replaceAll(":", "_");
+	String dynamicNAme ="dwsSerachField"+dateTime;
+	WebDriver driver = new ChromeDriver();
+	driver.manage().window().maximize();
+	driver.get("https://demowebshop.tricentis.com");
+	Thread.sleep(2000);
+	WebElement searchBox= driver.findElement(By.xpath("//div[@class='search-box']"));
+	File from = searchBox.getScreenshotAs(OutputType.FILE);
+	       File to = new File("C:\\Automation\\SeleniumScreenShot"+dynamicNAme+".png") ;
+	       FileHandler.copy(from,to);
+}
+}

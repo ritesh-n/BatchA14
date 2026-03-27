@@ -1,0 +1,27 @@
+package WebDriverMethood;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class VerifySelect {
+	public static void main(String[] args) throws Exception {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+		  WebElement good = driver.findElement(By.id("pollanswers-2"));
+		  good.click();
+		  Thread.sleep(2000);
+		  if (good.isSelected()) {
+			  System.out.println("Good Element is selected ");
+			  
+			
+		} else {
+			driver.close();
+			throw new Exception("Good Element is not selected ");
+
+		}
+		  driver.close();
+	}
+
+}

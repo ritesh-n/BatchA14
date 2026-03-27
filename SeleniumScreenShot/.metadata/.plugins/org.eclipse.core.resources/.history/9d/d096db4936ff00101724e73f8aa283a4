@@ -1,0 +1,48 @@
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDateTime;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import org.openqa.selenium.io.FileHandler;
+
+public class ClassAssigmentScreenShot {
+	
+		public static void main(String[] args) throws InterruptedException, IOException {
+			
+			String dateTime= LocalDateTime.now().toString().replaceAll(":", "_");
+			String dynamicName ="dwsSerachField"+dateTime;
+			WebDriver driver = new ChromeDriver();
+			driver.manage().window().maximize();
+			driver.get("https://x.com/TheDeverakonda");
+			Thread.sleep(2000);
+			 TakesScreenshot ts = (TakesScreenshot) driver;
+			 Thread.sleep(1000);
+		        File from1 = ts.getScreenshotAs(OutputType.FILE);
+		        Thread.sleep(2000);
+		        File to1 = new File("C:\\Automation\\SeleniumScreenShot"+ dynamicName + ".png");	
+		      
+		        FileHandler.copy(from1, to1);
+		        Thread.sleep(2000);
+		        WebElement vijayImage= driver.findElement(By.xpath("(//div[contains(@class,'css-175oi2r r-172uzmj r-1pi2tsx r-13qz1uu r-o7ynqc r-6416eg r-1ny4l3l')])[1]"));
+		        Thread.sleep(2000);
+		    	File from2 = vijayImage.getScreenshotAs(OutputType.FILE);
+		    	 Thread.sleep(2000);
+		    	       File to2 = new File("C:\\Automation\\SeleniumScreenShot"+dynamicName+".png") ;
+		    	       Thread.sleep(2000);
+		    	       FileHandler.copy(from1, to2);
+		    	       Thread.sleep(2000);
+		    	       WebElement backImage= driver.findElement(By.xpath("(//div[contains(@class,'r-1p0dtai r-1pi2tsx r-1d2f490 r-u8s1d r-ipm5af r-13qz1uu')])[1]"));
+		    	       Thread.sleep(1000);
+				    	File from3 = backImage.getScreenshotAs(OutputType.FILE);
+				    	 Thread.sleep(2000);
+				    	       File to3 = new File("C:\\Automation\\SeleniumScreenShot"+dynamicName+".png") ;
+				    	       FileHandler.copy(from3, to3); 
+	}
+
+}

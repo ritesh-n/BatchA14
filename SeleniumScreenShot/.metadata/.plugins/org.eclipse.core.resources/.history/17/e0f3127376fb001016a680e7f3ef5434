@@ -1,0 +1,22 @@
+package Pop_UP;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ClassAssigmentNaukriDotCom {
+	public static void main(String[] args) {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.naukri.com/registration/createAccount?othersrcp=22636");
+		driver.findElement(By.xpath("(//input[@type=\"text\"])[1]")).sendKeys("Ritesh Nagpure");
+		driver.findElement(By.xpath("(//input[@type=\"text\"])[2]")).sendKeys("jerry1234@gmail.com");
+		driver.findElement(By.xpath("//input[@type=\"password\"]")).sendKeys("Ritesh Nagpure");
+		driver.findElement(By.xpath("(//input[@type=\"text\"])[3]")).sendKeys("7385994813");
+		driver.findElement(By.className("main-3")).click();
+		WebElement resume = driver.findElement(By.cssSelector("(//button[@type=\"button\"])[2]"));
+		resume.sendKeys("\"C:\\Users\\Nilesh\\Downloads\\Resume_Development.pdf\\DocScanner.pdf");
+		
+	}
+
+}

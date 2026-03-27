@@ -1,0 +1,34 @@
+package Assigment5;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class BuildOwnChip {
+	static String email ="TomJerry1234@gmail.com";
+	static String pass ="TomJerry@1234";
+	public static void main(String[] args) throws InterruptedException {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demowebshop.tricentis.com/");
+		driver.findElement(By.xpath("//a[text()='Log in']")).click();
+		driver.findElement(By.xpath("//input[@class=\"email\"]")).sendKeys(email);
+		driver.findElement(By.xpath("//input[@class=\"password\"]")).sendKeys(pass);
+		driver.findElement(By.cssSelector("input[name=\"RememberMe\"]")).click();
+		driver.findElement(By.xpath("//input[@class=\"button-1 login-button\"]")).click();
+		Thread.sleep(800);
+	    driver.findElement(By.xpath("(//input[@value=\"Add to cart\"])[3]")).click();
+	    Thread.sleep(800);
+	    driver.findElement(By.xpath("//input[@value=\"65\"]")).click();
+	    driver.findElement(By.xpath("//input[@value=\"91\"]")).click();
+	    driver.findElement(By.xpath("//input[@value=\"58\"]")).click();
+	    driver.findElement(By.xpath("//input[@value=\"93\"]")).click();
+	    driver.findElement(By.xpath("//input[@value=\"94\"]")).click();
+	    driver.findElement(By.xpath("//input[@value=\"95\"]")).click();
+	    Thread.sleep(300);
+        driver.findElement(By.xpath("//input[@class=\"button-1 add-to-cart-button\"]")).click();
+        Thread.sleep(400);
+        driver.findElement(By.xpath("//input[@value=\"Update shopping cart\"]")).click();
+		Thread.sleep(500);
+	    
+  }
+}

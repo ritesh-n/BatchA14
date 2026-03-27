@@ -1,0 +1,35 @@
+import java.io.File;
+import java.time.LocalDateTime;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.io.FileHandler;
+
+public class TakeScreenShot {
+    public static void main(String[] args) throws Exception {
+
+        String date = LocalDateTime.now().toString().replaceAll(":", "-");
+        String dynamicName = "BMW_" + date;
+
+        System.out.println(dynamicName);
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        driver.get("https://www.bmw.in/en/index.html");
+        Thread.sleep(2000);
+
+        
+        TakesScreenshot ts = (TakesScreenshot) driver;
+
+        File from = ts.getScreenshotAs(OutputType.FILE);
+
+        File to = new File("C:\\Automation\\SeleniumScreenShot"+ dynamicName + ".png");
+
+        FileHandler.copy(from, to);
+
+        driver.close();
+    }
+}

@@ -1,0 +1,24 @@
+package Pop_UP;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AlertWithOkAndCancel {
+	public static void main(String[] args) throws InterruptedException {
+		ChromeDriver driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://demo.automationtesting.in/Alerts.html");
+		Thread.sleep(2000);
+		driver.findElement(By.xpath("(//a[@class='analystic'])[2]")).click();
+		Thread.sleep(2000);
+		driver.findElement(By.cssSelector(".btn.btn-primary")).click();
+		Thread.sleep(2000);
+		Alert out = driver.switchTo().alert();
+		System.out.println(out.getText());
+		out.dismiss();
+		Thread.sleep(1000);
+		driver.close();
+	}
+
+}
